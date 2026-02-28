@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "scene_file": "samples/BASLLS.Hsh",
+  "fps": 15,
+  "duration": 10.0,
+  "camera_path": {
+    "interpolation": "catmull_rom",
+    "tension": 0.5,
+    "keyframes": [
+      {
+        "time": 0.0,
+        "eye": [-300, -500, 350],
+        "look_at": [0, 0, 120],
+        "du": 250,
+        "up": [0, 0, 1],
+        "easing": "ease_in_out"
+      },
+      {
+        "time": 2.5,
+        "eye": [400, -300, 250],
+        "look_at": [0, 0, 100],
+        "du": 250,
+        "up": [0, 0, 1],
+        "easing": "ease_in_out"
+      },
+      {
+        "time": 5.0,
+        "eye": [300, 400, 180],
+        "look_at": [0, 0, 100],
+        "du": 250,
+        "up": [0, 0, 1],
+        "easing": "ease_in_out"
+      },
+      {
+        "time": 7.5,
+        "eye": [-400, 300, 300],
+        "look_at": [0, 0, 120],
+        "du": 250,
+        "up": [0, 0, 1],
+        "easing": "ease_in_out"
+      },
+      {
+        "time": 10.0,
+        "eye": [-300, -500, 350],
+        "look_at": [0, 0, 120],
+        "du": 250,
+        "up": [0, 0, 1],
+        "easing": "ease_in_out"
+      }
+    ]
+  },
+  "render_settings": {
+    "width": 512,
+    "height": 512,
+    "bit": 16,
+    "mesh": 40,
+    "dx": 1,
+    "dy": 1
+  }
+}
