@@ -1,14 +1,13 @@
 """End-to-end pipeline: camera path -> .Hsh -> render -> PNG -> MP4.
 
-Orchestrates all pipeline stages. The X68000 rendering step requires
-manual execution in MSYS2/emulator, so the pipeline can pause and
-resume around it.
+Orchestrates all pipeline stages using the native HASH renderer.
 """
 
 from __future__ import annotations
 
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from src.hash_parser import parse_hsh_file
@@ -17,7 +16,7 @@ from src.image_converter import convert_directory
 
 
 def stage_generate(camera_json: Path, output_dir: Path) -> list[Path]:
-    """Stage 1: Generate per-frame .Hsh files."""
+    """Stage 1: Generate per-frame .Hsh files from camera path JSON."""
     camera_path = load_camera_path(camera_json)
     template_path = Path(camera_path.scene_file)
     template_scene = parse_hsh_file(template_path)
@@ -26,6 +25,53 @@ def stage_generate(camera_json: Path, output_dir: Path) -> list[Path]:
     frames = generate_frames(camera_path, template_scene, hsh_dir)
     print(f"[generate] {len(frames)} .Hsh files -> {hsh_dir}")
     return frames
+
+
+def stage_render(
+    hsh_dir: Path,
+    hash_exe: str | Path = "native/hash.exe",
+) -> list[Path]:
+    """Stage 2: Render each .Hsh file using native HASH renderer."""
+    hash_exe = Path(hash_exe)
+    if not hash_exe.exists():
+        raise FileNotFoundError(
+            f"HASH renderer not found: {hash_exe}\n"
+            "Build it: cd native && make"
+        )
+
+    hsh_files = sorted(hsh_dir.glob("frame*.Hsh"))
+    if not hsh_files:
+        raise FileNotFoundError(f"No frame*.Hsh files in {hsh_dir}")
+
+    rendered: list[Path] = []
+    total = len(hsh_files)
+    t0 = time.time()
+
+    for i, hsh in enumerate(hsh_files, 1):
+        output_base = hsh_dir / hsh.stem
+        result = subprocess.run(
+            [str(hash_exe), str(hsh), str(output_base)],
+            capture_output=True, text=True,
+        )
+        if result.returncode != 0:
+            print(f"[render] ERROR on {hsh.name}: {result.stderr.strip()}",
+                  file=sys.stderr)
+            continue
+
+        # Find the output file (.gl3, .gl0, .gs0, etc.)
+        for ext in (".gl3", ".gl0", ".gm3", ".gs3", ".gm0", ".gs0"):
+            out = hsh_dir / (hsh.stem + ext)
+            if out.exists():
+                rendered.append(out)
+                break
+
+        elapsed = time.time() - t0
+        avg = elapsed / i
+        eta = avg * (total - i)
+        print(f"[render] {i}/{total} {hsh.name} ({elapsed:.1f}s, ETA {eta:.0f}s)")
+
+    print(f"[render] {len(rendered)}/{total} frames rendered in {time.time()-t0:.1f}s")
+    return rendered
 
 
 def stage_convert(render_dir: Path, output_dir: Path) -> list[Path]:
@@ -44,7 +90,6 @@ def stage_encode(
     crf: int = 18,
 ) -> Path:
     """Stage 4: Encode PNG sequence to MP4 using ffmpeg."""
-    # Find the pattern
     png_files = sorted(png_dir.glob("frame*.png"))
     if not png_files:
         raise FileNotFoundError(f"No frame*.png files in {png_dir}")
@@ -53,6 +98,7 @@ def stage_encode(
         "ffmpeg", "-y",
         "-framerate", str(fps),
         "-i", str(png_dir / "frame%04d.png"),
+        "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2",
         "-c:v", "libx264",
         "-crf", str(crf),
         "-pix_fmt", "yuv420p",
@@ -66,3 +112,62 @@ def stage_encode(
         raise RuntimeError("ffmpeg encoding failed")
 
     return output_file
+
+
+def run_pipeline(
+    camera_json: str | Path,
+    output_dir: str | Path = "output",
+    hash_exe: str | Path = "native/hash.exe",
+    skip_render: bool = False,
+    skip_encode: bool = False,
+) -> Path | None:
+    """Run the full pipeline from camera path JSON to MP4."""
+    camera_json = Path(camera_json)
+    output_dir = Path(output_dir)
+
+    camera_path = load_camera_path(camera_json)
+    fps = camera_path.fps
+
+    # Stage 1: Generate .Hsh files
+    hsh_files = stage_generate(camera_json, output_dir)
+
+    # Stage 2: Render
+    hsh_dir = output_dir / "hsh"
+    if not skip_render:
+        stage_render(hsh_dir, hash_exe)
+
+    # Stage 3: Convert to PNG
+    png_files = stage_convert(hsh_dir, output_dir)
+
+    # Stage 4: Encode MP4
+    if skip_encode:
+        return None
+
+    mp4_path = output_dir / "output.mp4"
+    stage_encode(output_dir / "png", mp4_path, fps=fps)
+    return mp4_path
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="DASH animation pipeline")
+    parser.add_argument("camera_json", help="Camera path JSON file")
+    parser.add_argument("-o", "--output", default="output", help="Output directory")
+    parser.add_argument("--hash-exe", default="native/hash.exe",
+                        help="Path to native HASH renderer")
+    parser.add_argument("--skip-render", action="store_true",
+                        help="Skip rendering (use existing .gl files)")
+    parser.add_argument("--skip-encode", action="store_true",
+                        help="Skip MP4 encoding")
+    args = parser.parse_args()
+
+    result = run_pipeline(
+        args.camera_json,
+        args.output,
+        args.hash_exe,
+        args.skip_render,
+        args.skip_encode,
+    )
+    if result:
+        print(f"\nDone! Output: {result}")

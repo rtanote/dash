@@ -50,10 +50,10 @@
     ]
   },
   "render_settings": {
-    "width": 256,
-    "height": 256,
+    "width": 512,
+    "height": 512,
     "bit": 16,
-    "mesh": 20,
+    "mesh": 40,
     "dx": 1,
     "dy": 1
   }

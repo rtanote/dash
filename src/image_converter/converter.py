@@ -93,7 +93,9 @@ def convert_gl_to_png(
 
     if correct_aspect:
         # CRT aspect ratio 1.5:1 -> correct by resizing height to 2/3
+        # Round to nearest even number (libx264 requires even dimensions)
         new_height = round(height * 2 / 3)
+        new_height = new_height & ~1  # force even
         img = img.resize((width, new_height), Image.LANCZOS)
 
     if output_path is None:
@@ -122,8 +124,15 @@ def convert_directory(
         output_dir = Path(output_dir)
 
     converted: list[Path] = []
+    seen: set[str] = set()
     for ext_pattern in ("*.GL0", "*.GL3", "*.gl0", "*.gl3"):
         for gl_file in sorted(input_dir.glob(ext_pattern)):
+            # Windows is case-insensitive, so *.GL0 and *.gl0 match the
+            # same files.  De-duplicate by canonical (lowered) name.
+            key = gl_file.name.lower()
+            if key in seen:
+                continue
+            seen.add(key)
             out_path = output_dir / gl_file.with_suffix(".png").name
             convert_gl_to_png(gl_file, out_path, correct_aspect)
             converted.append(out_path)
