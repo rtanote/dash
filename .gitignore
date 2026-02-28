@@ -1,0 +1,44 @@
+# Third-party source code (Oh!X 1991 HASH.X by Toru Ichien)
+hash-src/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# Rendered frames and intermediate outputs
+output/
+frames/
+*.GL0
+*.GL3
+*.GM3
+*.GS3
+*.png
+*.mp4
+
+# Keep sample files tracked (override above)
+!samples/*.GL0
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# X68000 build artifacts
+*.o
+*.X
+*.x
+*.map

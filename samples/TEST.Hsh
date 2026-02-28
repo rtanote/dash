@@ -1,0 +1,18 @@
+*	3 balls and 1 light ball	*
+
+*	wid hgt bit dth		x1 y1	 x2  y2		dx dy	max	mesh	*
+s	64  64  4   0 		 0  0	 64 64		 1  1	 0	 0
+
+*	画面幅/2	上方向		 参照点			  視点	*
+v	  150 	        0 0 1		0 0 0		         60 0 20
+
+*	par		 x   y   z		  r		light intensity	*
+l	-1		-1. -2. 8.		1.	1.00 1.00 1.00
+
+*	No	 red  grn  blu	 ref high blinn	*
+a	 0	.300 .200 .800	.001 700  16	*	反射率: 0.1%(0.001)だが、反射率: 
+											70%(=0.1×700)に相当するハイライトが出る。	*
+*	chek at1 at2	half dift amb		   sky color	*
+g	100.  1   2   1000.	0.2 0.4 0.6 1.0
+p        0    0 0 0 100
+e

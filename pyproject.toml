@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dash-x68k"
+version = "0.1.0"
+description = "Drone Animation System for HASH - X68000 ray tracer animation pipeline"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+preview = [
+    "pyglet>=2.0",
+    "moderngl>=5.0",
+]
+
+[project.scripts]
+dash-generate = "src.hash_generator.cli:main"
+dash-convert = "src.image_converter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
