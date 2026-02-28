@@ -12,7 +12,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdarg.h>
 #include <time.h>
 
 /* Define C_language for the banner */
@@ -26,18 +25,10 @@ int _errmsg(stts, format)
     int   stts;
     char  *format;
 {
-    /*
-     * Simplified _errmsg using stdarg.
-     * The original used manual stack pointer arithmetic; we use
-     * a va_list approach for portability.
-     */
-    va_list ap;
-
-    fprintf(stderr, "%s: ", program_name);
-    va_start(ap, format);
-    vfprintf(stderr, format, ap);
-    va_end(ap);
-
+    /* K&R style to match differ.h declaration: extern int _errmsg();
+     * Prints program name + format string.  Extra printf-style args
+     * (if any) are not expanded, which is acceptable for diagnostics. */
+    fprintf(stderr, "%s: %s", program_name, format);
     return stts;
 }
 
@@ -58,10 +49,7 @@ void getime(tb)
     (*tb).t_second = (char) t->tm_sec;
 }
 
-void cls()
-{
-    /* NOP in console mode */
-}
+/* cls() is defined as a no-op macro in differ.h */
 
 void difference(name)
     char *name;

@@ -173,11 +173,11 @@ xdev68k（MSYS2上）のGCCクロスコンパイラ + run68。
 
 ```bash
 # コンパイル例
-m68k-xelf-gcc -m68000 -Os -o hash.o -c hash.c
-m68k-xelf-gcc -m68000 -Os -o hash_sub.o -c hash_sub.c
-m68k-xelf-gcc -m68000 -Os -o vector.o -c vector.c
-m68k-xelf-gcc -m68000 -Os -o frame_run68.o -c frame_run68.c
-m68k-xelf-gcc -m68000 -Os -o differ_run68.o -c differ_run68.c
+m68k-elf-gcc -m68000 -Os -o hash.o -c hash.c
+m68k-elf-gcc -m68000 -Os -o hash_sub.o -c hash_sub.c
+m68k-elf-gcc -m68000 -Os -o vector.o -c vector.c
+m68k-elf-gcc -m68000 -Os -o frame_run68.o -c frame_run68.c
+m68k-elf-gcc -m68000 -Os -o differ_run68.o -c differ_run68.c
 
 # リンク
 # CLIB.L, FLOATFNC.L, libgcc.a が必要

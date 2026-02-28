@@ -42,3 +42,6 @@ Desktop.ini
 *.X
 *.x
 *.map
+run68-shim/_build/
+run68-shim/HASH.X
+run68-shim/TEST_OUT*

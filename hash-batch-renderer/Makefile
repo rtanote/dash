@@ -10,9 +10,9 @@ $(error XDEV68K_DIR is not set. Run: export XDEV68K_DIR=/d/dev/xdev68k)
 endif
 
 # Toolchain
-CXX = $(XDEV68K_DIR)/m68k-toolchain/bin/m68k-xelf-g++
-LD  = $(XDEV68K_DIR)/m68k-toolchain/bin/m68k-xelf-g++
-OBJCOPY = $(XDEV68K_DIR)/m68k-toolchain/bin/m68k-xelf-objcopy
+CXX = $(XDEV68K_DIR)/m68k-toolchain/bin/m68k-elf-g++
+LD  = $(XDEV68K_DIR)/m68k-toolchain/bin/m68k-elf-g++
+OBJCOPY = $(XDEV68K_DIR)/m68k-toolchain/bin/m68k-elf-objcopy
 
 # Output
 TARGET = DASHBAT.X

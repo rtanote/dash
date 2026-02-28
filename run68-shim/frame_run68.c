@@ -43,7 +43,11 @@ static int dm[max_dm_h][max_dm_w], dm0[max_dither_mode][max_dm_h][max_dm_w] =
 static int frame_type = -1;
 static int f_width, f_height, d_width, d_height;
 
-/* In-memory framebuffer: 16-bit per pixel, native endian during rendering */
+/* In-memory framebuffer: 16-bit per pixel, native endian during rendering.
+ * Static allocation avoids malloc/heap issues under Human68k/run68. */
+#define MAX_FB_W 768
+#define MAX_FB_H 512
+static unsigned short framebuf_storage[MAX_FB_W * MAX_FB_H];
 static unsigned short *framebuf;
 
 int save_and_load_buffer_size = 16; /* 16 kB (kept for API compat) */
@@ -104,14 +108,8 @@ double init_frame_buffer(width, height, bit, dither, clear)
 
     aspect *= (double)(d_width * f_height) / (d_height * f_width);
 
-    /* Allocate framebuffer */
-    framebuf = (unsigned short *) malloc(d_width * d_height * 2);
-    if (framebuf == NULL)
-    {
-        fprintf(stderr, "frame_run68: can't allocate %d bytes\n",
-                d_width * d_height * 2);
-        return (double) inerr();
-    }
+    /* Use static framebuffer (avoids malloc/heap issues on Human68k) */
+    framebuf = framebuf_storage;
 
     if (clear)
         clear_frame_buffer();
@@ -228,44 +226,34 @@ int frame_save(name)
     if (fout == NULL)
         return -1;
 
-    /* Write framebuffer in big-endian format, line by line */
-    line_buf = (unsigned char *) malloc(line_bytes);
-    if (line_buf == NULL)
-    {
-        fclose(fout);
-        return -1;
-    }
-
+    /* Write framebuffer line by line.
+     * 16-bit mode: m68k is big-endian, write framebuf directly.
+     * 8/4-bit mode: copy low bytes into a static narrow buffer. */
     for (y = 0; y < d_height; y++)
     {
         if ((frame_type & 0x0f0) == 0x000)
         {
-            /* 16-bit: convert to big-endian */
-            int x;
-            for (x = 0; x < d_width; x++)
-            {
-                unsigned short val = framebuf[y * d_width + x];
-                line_buf[x * 2]     = (unsigned char)(val >> 8);
-                line_buf[x * 2 + 1] = (unsigned char)(val & 0xFF);
-            }
+            /* 16-bit: m68k is big-endian, so framebuf is already
+             * in the correct byte order. Write directly. */
+            line_buf = (unsigned char *)&framebuf[y * d_width];
         }
         else
         {
-            /* 8-bit or 4-bit: just copy low bytes */
+            /* 8-bit or 4-bit: copy low bytes into line buffer */
+            static unsigned char narrow_buf[MAX_FB_W];
             int x;
             for (x = 0; x < line_bytes; x++)
-                line_buf[x] = (unsigned char) framebuf[y * d_width + x];
+                narrow_buf[x] = (unsigned char) framebuf[y * d_width + x];
+            line_buf = narrow_buf;
         }
 
         if (fwrite(line_buf, line_bytes, 1, fout) < 1)
         {
-            free(line_buf);
             fclose(fout);
             return -1;
         }
     }
 
-    free(line_buf);
     fclose(fout);
     printf("frame_save: '%s' (%dx%d)\n", file_name, d_width, d_height);
     return 0;
@@ -285,11 +273,7 @@ int term_frame_buffer(clear)
     if (frame_type == -1)
         return inerr();
 
-    if (framebuf)
-    {
-        free(framebuf);
-        framebuf = NULL;
-    }
+    framebuf = NULL;
 
     frame_type = -1;
     return 0;
