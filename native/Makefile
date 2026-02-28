@@ -6,14 +6,14 @@
 #   make
 
 CC      = gcc
-CFLAGS  = -std=gnu89 -O2
+CFLAGS  = -std=gnu89 -O3 -march=native -ffast-math -flto
 CFLAGS += -I$(BUILD) -I../run68-shim
 CFLAGS += -include native_compat.h
 CFLAGS += -Wno-implicit-int -Wno-implicit-function-declaration
 CFLAGS += -Wno-return-type -Wno-main
 CFLAGS += -Wno-builtin-declaration-mismatch
 CFLAGS += -finput-charset=cp932 -fexec-charset=cp932
-LDFLAGS = -lm
+LDFLAGS = -flto -lm
 
 # --- Paths ---
 HASH_SRC = ../hash-src
