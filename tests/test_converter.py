@@ -28,15 +28,16 @@ class TestColorConversion:
 
 class TestDecode16bit:
     def test_single_red_pixel(self):
-        # Pure red: R=31, G=0, B=0 -> 0xF800 (but format is RRRRR GGGGG BBBBB 0)
-        # R=31: bits 15-11 = 11111 -> 0xF800
-        word = 0b11111_00000_00000_0  # = 0xF800
+        # X68000 GVRAM format: GGGGG RRRRR BBBBB 0
+        # Pure red: R=31 at bits 10-6 -> 0x07C0
+        word = 0b00000_11111_00000_0  # = 0x07C0
         data = struct.pack(">H", word)
         pixels = decode_16bit_rgb(data, 1, 1)
         assert pixels[0] == (255, 0, 0)
 
     def test_single_green_pixel(self):
-        word = 0b00000_11111_00000_0  # = 0x07C0
+        # Pure green: G=31 at bits 15-11 -> 0xF800
+        word = 0b11111_00000_00000_0  # = 0xF800
         data = struct.pack(">H", word)
         pixels = decode_16bit_rgb(data, 1, 1)
         assert pixels[0] == (0, 255, 0)

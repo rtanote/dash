@@ -1,7 +1,7 @@
 """Convert X68000 VRAM dump images to PNG.
 
 Handles the headerless VRAM format output by HASH.X:
-  - Big-endian 16-bit pixels: RRRRR GGGGG BBBBB 0  (LSB unused)
+  - Big-endian 16-bit pixels: GGGGG RRRRR BBBBB 0  (LSB unused)
   - CRT aspect ratio 1.5:1 (pixels are 1.5x wide on the CRT)
   - Vertical resize to 2/3 for square-pixel correction
 
@@ -42,9 +42,9 @@ def decode_16bit_rgb(data: bytes, width: int, height: int) -> list[tuple[int, in
     pixels = []
     for i in range(width * height):
         word = struct.unpack_from(">H", data, i * 2)[0]
-        # Format: RRRRR GGGGG BBBBB 0
-        r5 = (word >> 11) & 0x1F
-        g5 = (word >> 6) & 0x1F
+        # X68000 GVRAM format: GGGGG RRRRR BBBBB 0
+        g5 = (word >> 11) & 0x1F
+        r5 = (word >> 6) & 0x1F
         b5 = (word >> 1) & 0x1F
         pixels.append((_5to8(r5), _5to8(g5), _5to8(b5)))
     return pixels
