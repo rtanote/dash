@@ -45,3 +45,13 @@ Desktop.ini
 run68-shim/_build/
 run68-shim/HASH.X
 run68-shim/TEST_OUT*
+run68-shim/BASLLS_OUT*
+run68-shim/PYRAMID_OUT*
+
+# Native build artifacts
+native/_build/
+native/hash
+native/hash.exe
+native/TEST_OUT*
+native/BASLLS_OUT*
+native/PYRAMID_OUT*

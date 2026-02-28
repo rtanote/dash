@@ -233,9 +233,22 @@ int frame_save(name)
     {
         if ((frame_type & 0x0f0) == 0x000)
         {
-            /* 16-bit: m68k is big-endian, so framebuf is already
-             * in the correct byte order. Write directly. */
+#ifdef HASH_NATIVE
+            /* Native little-endian host: byte-swap each 16-bit pixel
+             * to produce big-endian output matching X68000 VRAM format. */
+            static unsigned char swap_buf[MAX_FB_W * 2];
+            int x;
+            unsigned short *src = &framebuf[y * d_width];
+            for (x = 0; x < d_width; x++)
+            {
+                swap_buf[x * 2]     = (unsigned char)(src[x] >> 8);
+                swap_buf[x * 2 + 1] = (unsigned char)(src[x] & 0xFF);
+            }
+            line_buf = swap_buf;
+#else
+            /* m68k big-endian: framebuf is already in correct byte order */
             line_buf = (unsigned char *)&framebuf[y * d_width];
+#endif
         }
         else
         {
