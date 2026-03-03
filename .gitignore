@@ -1,5 +1,8 @@
-# Third-party source code (Oh!X 1991 HASH.X by Toru Ichien)
+# Third-party works (Oh!X 1991 HASH.X by Toru Ichien)
+# Original source code and sample scene data are NOT included.
+# See NOTICE for details.
 hash-src/
+samples/original/
 
 # Python
 __pycache__/
@@ -23,8 +26,6 @@ frames/
 *.png
 *.mp4
 
-# Keep sample files tracked (override above)
-!samples/*.GL0
 
 # Claude Code
 .claude/

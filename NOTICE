@@ -1,0 +1,31 @@
+NOTICE — Third-Party Works and Acknowledgments
+
+DASH (Drone Animation System for HASH)
+
+================================================================================
+
+Original HASH Ray Tracer
+------------------------
+
+HASH.X is a ray tracing program for the Sharp X68000 personal computer,
+created by Toru Ichien (一圓 亨) and published as a supplement to Oh!X
+magazine (January 1991 issue, Softbank).
+
+The original HASH.X source code (hash.c, hash_sub.c, vector.c, frame.c,
+differ.c, and associated header files) is NOT included in this repository.
+Users who wish to build the ray tracer must obtain the original source code
+separately.
+
+This project provides:
+  - A replacement frame buffer implementation (frame_run68.c) and OS
+    abstraction layer (differ_run68.c) that are original works, designed
+    to be compatible with the HASH.X API.
+  - Tools for parsing and generating .Hsh scene description files, which
+    follow the format defined by the original HASH.X program.
+  - A rendering pipeline and camera path editor built around the HASH.X
+    renderer.
+
+The .Hsh file format specification documented in this project was derived
+through source code analysis of the original HASH.X program.
+
+================================================================================

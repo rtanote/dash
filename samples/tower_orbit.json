@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scene_file": "samples/BASLLS.Hsh",
+  "scene_file": "samples/tower.Hsh",
   "fps": 15,
   "duration": 10.0,
   "camera_path": {
@@ -9,41 +9,41 @@
     "keyframes": [
       {
         "time": 0.0,
-        "eye": [-300, -500, 350],
-        "look_at": [0, 0, 120],
-        "du": 250,
+        "eye": [-120, -180, 100],
+        "look_at": [0, 0, 60],
+        "du": 100,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 2.5,
-        "eye": [400, -300, 250],
-        "look_at": [0, 0, 100],
-        "du": 250,
+        "eye": [150, -120, 80],
+        "look_at": [0, 0, 50],
+        "du": 100,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 5.0,
-        "eye": [300, 400, 180],
-        "look_at": [0, 0, 100],
-        "du": 250,
+        "eye": [120, 150, 130],
+        "look_at": [0, 0, 70],
+        "du": 100,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 7.5,
-        "eye": [-400, 300, 300],
-        "look_at": [0, 0, 120],
-        "du": 250,
+        "eye": [-150, 120, 70],
+        "look_at": [0, 0, 50],
+        "du": 100,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 10.0,
-        "eye": [-300, -500, 350],
-        "look_at": [0, 0, 120],
-        "du": 250,
+        "eye": [-120, -180, 100],
+        "look_at": [0, 0, 60],
+        "du": 100,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       }
@@ -53,7 +53,7 @@
     "width": 512,
     "height": 512,
     "bit": 16,
-    "mesh": 40,
+    "mesh": 30,
     "dx": 1,
     "dy": 1
   }

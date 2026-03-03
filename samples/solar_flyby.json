@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scene_file": "samples/PYRAMID.Hsh",
+  "scene_file": "samples/solar.Hsh",
   "fps": 15,
   "duration": 10.0,
   "camera_path": {
@@ -9,41 +9,41 @@
     "keyframes": [
       {
         "time": 0.0,
-        "eye": [-130, -75, 35],
-        "look_at": [0, 0, 10],
-        "du": 80,
+        "eye": [-200, -300, 180],
+        "look_at": [0, 0, 0],
+        "du": 150,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 2.5,
-        "eye": [75, -130, 50],
-        "look_at": [0, 0, 15],
-        "du": 80,
+        "eye": [250, -200, 100],
+        "look_at": [0, 0, 0],
+        "du": 150,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 5.0,
-        "eye": [130, 75, 60],
-        "look_at": [0, 0, 20],
-        "du": 80,
+        "eye": [200, 250, 50],
+        "look_at": [0, 0, 0],
+        "du": 150,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 7.5,
-        "eye": [-75, 130, 45],
-        "look_at": [0, 0, 15],
-        "du": 80,
+        "eye": [-250, 200, 150],
+        "look_at": [0, 0, 0],
+        "du": 150,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 10.0,
-        "eye": [-130, -75, 35],
-        "look_at": [0, 0, 10],
-        "du": 80,
+        "eye": [-200, -300, 180],
+        "look_at": [0, 0, 0],
+        "du": 150,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       }
@@ -53,7 +53,7 @@
     "width": 512,
     "height": 512,
     "bit": 16,
-    "mesh": 40,
+    "mesh": 30,
     "dx": 1,
     "dy": 1
   }

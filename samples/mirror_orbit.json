@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scene_file": "samples/RING.Hsh",
+  "scene_file": "samples/mirror.Hsh",
   "fps": 15,
   "duration": 10.0,
   "camera_path": {
@@ -9,41 +9,41 @@
     "keyframes": [
       {
         "time": 0.0,
-        "eye": [-180, -180, 120],
-        "look_at": [0, 0, 50],
-        "du": 150,
+        "eye": [-100, -200, 80],
+        "look_at": [0, 0, 40],
+        "du": 120,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 2.5,
-        "eye": [150, -150, 80],
-        "look_at": [0, 0, 50],
-        "du": 150,
+        "eye": [180, -100, 60],
+        "look_at": [0, 0, 40],
+        "du": 120,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 5.0,
-        "eye": [0, 0, 55],
-        "look_at": [100, 0, 50],
-        "du": 200,
+        "eye": [100, 180, 100],
+        "look_at": [0, 0, 50],
+        "du": 120,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 7.5,
-        "eye": [-150, 150, 90],
-        "look_at": [0, 0, 50],
-        "du": 150,
+        "eye": [-180, 100, 50],
+        "look_at": [0, 0, 35],
+        "du": 120,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       },
       {
         "time": 10.0,
-        "eye": [-180, -180, 120],
-        "look_at": [0, 0, 50],
-        "du": 150,
+        "eye": [-100, -200, 80],
+        "look_at": [0, 0, 40],
+        "du": 120,
         "up": [0, 0, 1],
         "easing": "ease_in_out"
       }
@@ -53,7 +53,7 @@
     "width": 512,
     "height": 512,
     "bit": 16,
-    "mesh": 40,
+    "mesh": 30,
     "dx": 1,
     "dy": 1
   }
