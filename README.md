@@ -4,6 +4,12 @@
 
 It compiles the original 1991 K&R C ray tracer as a native x86-64 binary, then drives it with interpolated camera paths to produce smooth MP4 animations — bringing 35-year-old rendering code back to life.
 
+<p align="center">
+  <img src="docs/images/tower.gif" width="250" alt="Tower">
+  <img src="docs/images/solar.gif" width="250" alt="Solar">
+  <img src="docs/images/mirror.gif" width="250" alt="Mirror">
+</p>
+
 ## How It Works
 
 ```
