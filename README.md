@@ -166,7 +166,7 @@ dash/
 | Target | PYRAMID.Hsh 512x512 | Speedup |
 |--------|---------------------|---------|
 | X68000 10MHz (real hardware) | ~10 hours | 1x |
-| XM6 emulator (no-wait) | ~20 min | ~30x |
+| XM6 emulator (no-wait) | ~60 min | ~10x |
 | run68 (m68k interpreter) | ~45 min | ~13x |
 | **Native x86-64 (this project)** | **~1 sec** | **~38,000x** |
 
