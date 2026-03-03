@@ -20,10 +20,14 @@ preview = [
     "pyglet>=2.0",
     "moderngl>=5.0",
 ]
+web = [
+    "flask>=2.3",
+]
 
 [project.scripts]
 dash-generate = "src.hash_generator.cli:main"
 dash-convert = "src.image_converter.cli:main"
+dash-previewer = "src.web_previewer.app:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASH Previewer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Top toolbar -->
+    <div id="toolbar">
+        <label>Scene:
+            <select id="scene-select"></select>
+        </label>
+        <label>Path:
+            <select id="path-select">
+                <option value="">-- none --</option>
+            </select>
+        </label>
+        <button id="btn-new-path">+ New Path</button>
+    </div>
+
+    <!-- Main viewport area -->
+    <div id="viewport-container">
+        <div id="scene-view">
+            <canvas id="canvas-main"></canvas>
+        </div>
+        <div id="preview-view">
+            <div class="panel-label">Preview (HASH perspective)</div>
+            <canvas id="canvas-preview"></canvas>
+        </div>
+    </div>
+
+    <!-- Properties panel -->
+    <div id="properties-panel" class="hidden">
+        <div class="panel-title">Keyframe Properties</div>
+        <div class="prop-row">
+            <label>Time (s):</label>
+            <input type="number" id="prop-time" step="0.1" min="0">
+        </div>
+        <div class="prop-row">
+            <label>Eye:</label>
+            <input type="number" id="prop-eye-x" step="1" class="coord">
+            <input type="number" id="prop-eye-y" step="1" class="coord">
+            <input type="number" id="prop-eye-z" step="1" class="coord">
+        </div>
+        <div class="prop-row">
+            <label>Look At:</label>
+            <input type="number" id="prop-la-x" step="1" class="coord">
+            <input type="number" id="prop-la-y" step="1" class="coord">
+            <input type="number" id="prop-la-z" step="1" class="coord">
+        </div>
+        <div class="prop-row">
+            <label>du:</label>
+            <input type="number" id="prop-du" step="5" min="1">
+        </div>
+        <div class="prop-row">
+            <label>Easing:</label>
+            <select id="prop-easing">
+                <option value="linear">linear</option>
+                <option value="ease_in">ease_in</option>
+                <option value="ease_out">ease_out</option>
+                <option value="ease_in_out" selected>ease_in_out</option>
+            </select>
+        </div>
+        <div class="prop-row">
+            <button id="btn-delete-kf" class="btn-danger">Delete Keyframe</button>
+        </div>
+    </div>
+
+    <!-- Timeline -->
+    <div id="timeline-container">
+        <div id="timeline-controls">
+            <button id="btn-play" title="Play/Pause">&#9654;</button>
+            <span id="time-display">0.00 / 10.00</span>
+            <label>Speed:
+                <select id="speed-select">
+                    <option value="0.25">0.25x</option>
+                    <option value="0.5">0.5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="2">2x</option>
+                </select>
+            </label>
+            <label><input type="checkbox" id="loop-toggle" checked> Loop</label>
+            <div class="spacer"></div>
+            <button id="btn-add-kf">+ Keyframe</button>
+            <button id="btn-save">Save Path</button>
+        </div>
+        <canvas id="timeline-canvas"></canvas>
+    </div>
+
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
