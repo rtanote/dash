@@ -14,6 +14,7 @@ venv/
 
 # Rendered frames and intermediate outputs
 output/
+output_*/
 frames/
 *.GL0
 *.GL3
@@ -24,6 +25,9 @@ frames/
 
 # Keep sample files tracked (override above)
 !samples/*.GL0
+
+# Claude Code
+.claude/
 
 # IDE
 .vscode/
